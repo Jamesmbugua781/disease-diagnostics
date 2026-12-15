@@ -1,0 +1,44 @@
+### Run 1: malaria-like patient (chills, fever, headache, sweating, fatigue)
+=== Prolog Disease-Diagnosis System ===
+Answer each question with  yes.  or  no.  (include the full stop)
+
+Do you have abdominal pain? (yes./no.): Do you have chills? (yes./no.): Do you have cough? (yes./no.): Do you have diarrhoea? (yes./no.): Do you have fatigue? (yes./no.): Do you have fever? (yes./no.): Do you have headache? (yes./no.): Do you have loss of appetite? (yes./no.): Do you have muscle pain? (yes./no.): Do you have nausea? (yes./no.): Do you have runny nose? (yes./no.): Do you have sneezing? (yes./no.): Do you have sore throat? (yes./no.): Do you have sweating? (yes./no.): 
+--- Approach 1: strict (all core symptoms present) ---
+Strict diagnosis: malaria
+
+--- Approach 2: certainty factors ---
+  malaria: 81%
+  typhoid: 50%
+  influenza: 51%
+  common_cold: 6%
+
+Most likely diagnosis: malaria (confidence 81%)
+
+Symptoms that point to malaria:
+  - fever (certainty weight 9)
+  - chills (certainty weight 9)
+  - sweating (certainty weight 7)
+  - headache (certainty weight 5)
+  - fatigue (certainty weight 5)
+Overall confidence: 81%
+Symptoms of malaria the patient does NOT have: [muscle_pain,nausea]
+
+Note: this is a teaching system, not medical advice. See a doctor.
+
+### Run 2: failed diagnosis (only headache)
+=== Prolog Disease-Diagnosis System ===
+Answer each question with  yes.  or  no.  (include the full stop)
+
+Do you have abdominal pain? (yes./no.): Do you have chills? (yes./no.): Do you have cough? (yes./no.): Do you have diarrhoea? (yes./no.): Do you have fatigue? (yes./no.): Do you have fever? (yes./no.): Do you have headache? (yes./no.): Do you have loss of appetite? (yes./no.): Do you have muscle pain? (yes./no.): Do you have nausea? (yes./no.): Do you have runny nose? (yes./no.): Do you have sneezing? (yes./no.): Do you have sore throat? (yes./no.): Do you have sweating? (yes./no.): 
+--- Approach 1: strict (all core symptoms present) ---
+No disease matched ALL of its core symptoms.
+
+--- Approach 2: certainty factors ---
+  malaria: 12%
+  typhoid: 13%
+  influenza: 15%
+  common_cold: 0%
+
+No diagnosis: no disease reached the 50% threshold.
+
+Note: this is a teaching system, not medical advice. See a doctor.

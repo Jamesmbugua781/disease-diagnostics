@@ -1,0 +1,34 @@
+######## APPROACH 1: STRICT ########
+
+?- strict_diagnosis(_).   %% SUCCESS: malaria patient
+true. Result: strict_diagnosis(malaria)
+
+?- strict_diagnosis(_).   %% FAIL: fever/headache only, no disease fully matched
+false.
+
+######## APPROACH 2: CERTAINTY ########
+
+?- best_diagnosis(_,_).   %% SUCCESS: influenza with confidence
+true. Result: best_diagnosis(influenza,90)
+
+?- explain(influenza).   %% explanation
+Symptoms that point to influenza:
+  - fever (certainty weight 8)
+  - cough (certainty weight 8)
+  - muscle_pain (certainty weight 8)
+  - headache (certainty weight 6)
+  - fatigue (certainty weight 7)
+Overall confidence: 90%
+Symptoms of influenza the patient does NOT have: [sore_throat]
+true. Result: explain(influenza)
+
+?- best_diagnosis(_,_).   %% FAIL: one vague symptom, below threshold
+false.
+
+######## OVERLAP: same fever, different diagnosis ########
+
+?- best_diagnosis(_,_).   %% malaria-pattern
+true. Result: best_diagnosis(malaria,70)
+
+?- best_diagnosis(_,_).   %% typhoid-pattern
+true. Result: best_diagnosis(typhoid,73)
